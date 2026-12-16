@@ -1,5 +1,11 @@
 # NetMind Architecture (Option A: AP + STA)
 
+> This is the original design. What is built differs. The ESP32 node is not built yet (a PC
+> probe sends the same reading format). The collector calls tshark directly, without pyshark.
+> The dashboard polls REST endpoints and does not use WebSockets. The diagnosis workflow uses
+> no language model: it builds a template explanation from the knowledge-base notes for the
+> predicted fault. Severity comes from rules, not from a model. ChromaDB is the store.
+
 ## Network layout
 Client PC / phone --(joins ESP32's Wi-Fi, gets IP from ESP32's DHCP)--> ESP32
 ESP32 --(joins home router as a client)--> Home router --> Internet

@@ -1,14 +1,15 @@
 # NetMind
 
-Agentic AI-based network monitoring, troubleshooting and root-cause analysis.
+Network monitoring, fault classification and troubleshooting guidance.
 
-An ESP32 node and a packet collector (Wireshark/tshark) feed a FastAPI backend with PostgreSQL. ML models (a Random Forest fault classifier and an Isolation Forest anomaly detector) and a rule-based severity module classify each reading. A LangGraph agent fetches troubleshooting notes from a ChromaDB knowledge base and writes an explanation that is checked against the measured values. A React dashboard shows live status, history and diagnoses.
+A software probe on a Windows PC and a packet collector (Wireshark/tshark) send readings every 5 seconds to a FastAPI backend with PostgreSQL. ML models (a Random Forest fault classifier and an Isolation Forest anomaly detector) and a rule-based severity module classify each reading. A LangGraph workflow looks up the troubleshooting notes for the predicted fault in a ChromaDB knowledge base and builds an explanation from a template. A check then confirms that every number in it matches the measured values. No language model is used. A React dashboard polls the backend and shows live status, history and diagnoses.
 
 ## Status
 
-- Done: backend, simulator, packet collector, ML pipeline, knowledge base, diagnosis agent, dashboard.
-- Pending: ESP32 firmware (access point, DHCP server, probes) and real-data experiments with final evaluation.
+- Done: backend, simulator, packet collector, PC probe node, ML pipeline, knowledge base, diagnosis workflow, dashboard.
+- Pending: ESP32 node firmware (access point, DHCP server, probes), real-data fault experiments and final evaluation.
 - All data so far is SIMULATED. Model scores on simulated data only show that the code works. They are not results.
+- docs/architecture.md and docs/scope.md describe the original plan. Where they differ from the code, the code is correct.
 
 ## Requirements
 
